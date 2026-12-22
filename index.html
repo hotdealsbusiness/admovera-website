@@ -1150,7 +1150,8 @@ const APP_FEATURES = [
   ['Health','Account health and compliance fixes','Early access: listing issues Amazon reports per marketplace, removal-risk warnings, and guided EU product safety (GPSR) fixes that are previewed by Amazon before they are sent. Coming soon: alerts before an issue affects sales.'],
   ['Reviews','Automated review requests','Sends Amazon\'s own "Request a Review" message for eligible orders inside the allowed time window, using only Amazon\'s Solicitations templates.'],
   ['Messages','Buyer messaging','Sends permitted order-related messages, such as delivery confirmations or product usage instructions, through Amazon\'s messaging service and within Amazon\'s communication guidelines.'],
-  ['Compliance','Sustainability certifications','View and submit product sustainability certifications for eligible products.']
+  ['Compliance','Sustainability certifications','View and submit product sustainability certifications for eligible products.'],
+  ['Logistics','Amazon Shipping for off-Amazon orders','For orders from sales channels outside Amazon: get Amazon Shipping rates, buy and print shipping labels and track shipments. Recipient details are sent to Amazon Shipping only to create the label and are not stored.']
 ];
 function SellerApp({go,quote}){
   const steps=[
@@ -1172,7 +1173,7 @@ function SellerApp({go,quote}){
     </div>
     <div className="card proof">
       <span className="proof-badge"><img src={LOGO} alt=""/>{APP_NAME}</span>
-      <div className="proof-row"><b>{APP_FEATURES.filter(f=>APP_LIVE.includes(f[0])).length} live</b><span>of {APP_FEATURES.length} modules, some features in early access. Pricing insights, profit, Brand Analytics and more are coming soon</span></div>
+      <div className="proof-row"><b>{APP_FEATURES.filter(f=>APP_LIVE.includes(f[0])).length} live</b><span>of {APP_FEATURES.length} modules, some features in early access. Pricing insights, profit, Brand Analytics, Amazon Shipping and more are coming soon</span></div>
       <div className="proof-row"><b>OAuth</b><span>secure authorization through Amazon. Revoke it any time</span></div>
       <div className="proof-row"><b>{APP_LAUNCH}</b><span>planned listing on the Amazon Selling Partner Appstore. Early access by request</span></div>
     </div>
@@ -1480,7 +1481,8 @@ function App(){
     <p>This section explains how we handle data that Amazon sellers make available to us when they authorize {APP_NAME} through Amazon's Selling Partner API.</p>
     <ul>
       <li><b>What we access.</b> Only the data needed for the features a seller uses: listings and catalog data, prices and offers for the seller's own products, inventory and shipment data, order status, financial and fee data, account performance data, and, for brand owners enrolled in Brand Registry, Brand Analytics reports for their own brand.</li>
-      <li><b>Buyer information.</b> We do not request, store or use buyer personal information such as names, addresses, emails or phone numbers.</li>
+      <li><b>Buyer information.</b> We do not request, store or use Amazon buyers' personal information such as names, addresses, emails or phone numbers.</li>
+      <li><b>Shipping labels (coming soon).</b> For orders from sales channels outside Amazon, the recipient details you provide are sent to Amazon Shipping only to create the label and are not stored.</li>
       <li><b>How we use it.</b> Only to provide the app's features to the seller who authorized it. We do not sell Amazon data, share it with third parties, or use it for advertising or to build products that compete with the seller.</li>
       <li><b>Security.</b> Data is encrypted in transit (TLS) and at rest. Access is limited to authorized staff based on their role, with multi-factor authentication. Credentials are stored in secure secret storage and never in source code.</li>
       <li><b>Retention and deletion.</b> We keep data only as long as needed to provide the service. When a seller revokes access in Seller Central or closes their account with us, we delete their Amazon data within 30 days, unless the law requires us to keep it longer.</li>
