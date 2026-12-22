@@ -1139,7 +1139,7 @@ const APP_PRICING_EXAMPLES = [
 ];
 const APP_QUOTE = 'Admovera Seller Hub (app): request a quote';
 const APP_FEATURES = [
-  ['Listings','Listings and price updates','Today: see every listing per marketplace with stock, price and units sold, filter and export it, and update prices one by one or from a file (price updates are in early access, run with our team). Coming soon: bulk edits of titles, bullet points, descriptions, images, attributes and A+ content.'],
+  ['Listings','Listings and price updates','Today: see every listing per marketplace with stock, price and units sold, filter and export it, and update prices and your own stock quantities one by one or from a file (these updates are in early access, run with our team). Coming soon: bulk edits of titles, bullet points, descriptions, images, attributes and A+ content.'],
   ['Pricing','Pricing insights and guarded price updates','See competitive prices, Featured Offer (Buy Box) status and offer counts for your ASINs, estimate Amazon fees before you change a price, and get alerts when your price stops being competitive. Price changes are only applied inside the minimum and maximum limits you set, and you can review every suggestion first.'],
   ['FBA','FBA inventory and inbound shipments','Track FBA stock levels today. Restock recommendations based on sales velocity and inbound shipment creation are coming soon.'],
   ['AWD','Amazon Warehousing and Distribution','View AWD inventory and follow AWD inbound shipments and replenishment to FBA, next to your FBA stock.'],
@@ -1163,7 +1163,7 @@ function SellerApp({go,quote}){
     <div>
       <span className="badge">Amazon Selling Partner API application</span>
       <h1>{APP_NAME}: run your Amazon account from one dashboard.</h1>
-      <p className="lead">A web application for Amazon sellers that connects to Seller Central through Amazon's Selling Partner API (SP-API), with your authorization and under your control. Today it shows your orders, sales, listings and FBA stock with low-stock flags in one dashboard, with price updates and account health tools in early access. More modules (pricing insights, profit per ASIN, Brand Analytics and more) are rolling out in stages.</p>
+      <p className="lead">A web application for Amazon sellers that connects to Seller Central through Amazon's Selling Partner API (SP-API), with your authorization and under your control. Today it shows your orders, sales, listings and FBA stock with low-stock flags in one dashboard, with price and stock updates and account health tools in early access. More modules (pricing insights, profit per ASIN, Brand Analytics and more) are rolling out in stages.</p>
       <div className="cta">
         <button className="gold" onClick={quote}>Request a quote</button>
         <a className="ghost" href="https://app.admovera.com/login" target="_blank" rel="noopener">Sign in to the app</a> <a className="ghost" href="https://app.admovera.com/demo" target="_blank" rel="noopener">View live demo</a> <a className="ghost" href="#app-pricing" onClick={e=>{e.preventDefault();document.getElementById('app-pricing').scrollIntoView({behavior:'smooth'});}}>See pricing</a>
@@ -1412,7 +1412,7 @@ function App(){
       <div className="card box">
         <span className="tag">New: Amazon SP-API app</span>
         <h2 style={{marginTop:8}}>{APP_NAME}</h2>
-        <p>Our web application for Amazon sellers: orders, sales, listings and FBA stock in one dashboard today, with price updates and account health tools in early access. Pricing insights, profit per ASIN and Brand Analytics are coming soon. It connects securely through Amazon's Selling Partner API.</p>
+        <p>Our web application for Amazon sellers: orders, sales, listings and FBA stock in one dashboard today, with price and stock updates and account health tools in early access. Pricing insights, profit per ASIN and Brand Analytics are coming soon. It connects securely through Amazon's Selling Partner API.</p>
         <div className="cta"><button className="gold" onClick={()=>go('app')}>Explore the app</button><button className="ghost" onClick={quote}>Request a quote</button></div>
       </div>
     </div></section>
