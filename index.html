@@ -1145,9 +1145,8 @@ const APP_FEATURES = [
   ['Inventory','Inventory and stockout flags','FBA sellable, inbound, reserved and unfulfillable stock, with low-stock and out-of-stock flags.'],
   ['Account health','Account health and compliance','The listing issues Amazon reports per marketplace, removal-risk warnings, and guided EU product safety (GPSR) fixes that Amazon previews before they are sent (early access).']
 ];
-/* Planned additions. Move an entry to APP_FEATURES once it works in the app. */
+/* Amazon has granted the access, not built yet. Move an entry to APP_FEATURES once it works in the app. */
 const APP_ROADMAP = [
-  ['Brand Analytics','Traffic, conversion and search insights','Sales and Traffic data for your own ASINs and, for brand owners enrolled in Amazon Brand Registry, Search Query Performance, Search Terms, Market Basket Analysis and Repeat Purchase reports, to improve listing keywords and focus advertising spend.'],
   ['Pricing','Pricing insights with guarded price updates','Competitive prices, Featured Offer (Buy Box) status and offer counts, fee estimates and price alerts, with changes applied only inside the minimum and maximum limits you set.'],
   ['Profit','Profit per ASIN','Settlement and fee data turned into net profit per ASIN, plus payout reconciliation.'],
   ['FBA and AWD','Restock planning and inbound shipments','Restock recommendations from sales velocity, FBA inbound shipments, and Amazon Warehousing and Distribution inventory and replenishment.'],
@@ -1155,6 +1154,11 @@ const APP_ROADMAP = [
   ['Buyers','Review requests and messages','Amazon\'s own "Request a Review" message and permitted order-related messages, using Amazon\'s templates and communication guidelines.'],
   ['Alerts','Email alerts','Alerts for stockouts and account health issues before they affect sales.'],
   ['Compliance','Sustainability certifications','View and submit product sustainability certifications for eligible products.']
+];
+/* Access requested from Amazon and not granted yet. Move an entry to APP_ROADMAP once it is granted. */
+const APP_PENDING = [
+  ['Brand Analytics','Traffic, conversion and search insights','Sales and Traffic data for your own ASINs and, for brand owners enrolled in Amazon Brand Registry, Search Query Performance, Search Terms, Market Basket Analysis and Repeat Purchase reports, to improve listing keywords and focus advertising spend.'],
+  ['Notifications','Notifications in Seller Central','Actionable notices inside Seller Central about listing issues and account health found by the app.']
 ];
 function SellerApp({go,quote}){
   const steps=[
@@ -1194,8 +1198,13 @@ function SellerApp({go,quote}){
   </div></section>
 
   <section className="pg" id="app-roadmap"><div className="wrap">
-    <h2>Launching within 90 days</h2><p className="sub">Each of these services will be available within 90 days of Amazon granting the access it needs.</p>
+    <h2>In development: launching within 90 days</h2><p className="sub">Amazon has already granted the data access these services need. Each will be available within 90 days.</p>
     <div className="grid">{APP_ROADMAP.map((f,i)=><div key={i} className="card svc"><div><span className="tag">{f[0]}</span><h3>{f[1]}</h3><p>{f[2]}</p></div></div>)}</div>
+  </div></section>
+
+  <section className="pg" id="app-pending"><div className="wrap">
+    <h2>Awaiting Amazon approval</h2><p className="sub">These need access Amazon has not granted yet. Each will be available within 90 days of Amazon granting it.</p>
+    <div className="grid">{APP_PENDING.map((f,i)=><div key={i} className="card svc"><div><span className="tag">{f[0]}</span><h3>{f[1]}</h3><p>{f[2]}</p></div></div>)}</div>
     <p style={{fontSize:13,color:'var(--muted)',marginTop:14}}>Brand Analytics reports are shown only to the seller who authorized the app. We never combine data across sellers, share it, or publish insights about Amazon's business. See a preview with fictional data in the <a className="lnk" href="https://app.admovera.com/demo" target="_blank" rel="noopener">live demo</a>.</p>
   </div></section>
 
