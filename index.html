@@ -1132,17 +1132,22 @@ function TestiHome({go}){
 /* ===== Admovera Seller Hub: the SP-API application page (/app) =====
    Edit the app name, features, pricing note and launch date here. */
 const APP_NAME = 'Admovera Seller Hub';
-const APP_LAUNCH = 'Q1 2027'; const APP_LIVE = ['FBA','Orders'];
+const APP_LAUNCH = 'Q1 2027'; const APP_LIVE = ['Listings','FBA','Orders','Health'];
+/* Plans shown under Pricing: [name, what is included, price]. */
+const APP_PLANS = [
+  ['Basic', 'Orders, sales and Amazon fees, your listings with stock, price and units sold, and FBA stock with low-stock flags.', '$15 / month'],
+  ['Pro', 'Everything in Basic, plus price and stock updates, one by one or from a file, and account health and GPSR compliance tools (early access).', '$20 / month'],
+];
 const APP_QUOTE = 'Admovera Seller Hub (app): request a quote';
 const APP_FEATURES = [
-  ['Listings','Bulk listing management','Create and bulk-edit titles, bullet points, descriptions, images, attributes and A+ content from one place. Find suppressed or inactive listings, see the exact issue Amazon reports, and fix them faster.'],
+  ['Listings','Listings and price updates','Today: see every listing per marketplace with stock, price and units sold, filter and export it, and update prices and your own stock quantities one by one or from a file (these updates are in early access, run with our team). Coming soon: bulk edits of titles, bullet points, descriptions, images, attributes and A+ content.'],
   ['Pricing','Pricing insights and guarded price updates','See competitive prices, Featured Offer (Buy Box) status and offer counts for your ASINs, estimate Amazon fees before you change a price, and get alerts when your price stops being competitive. Price changes are only applied inside the minimum and maximum limits you set, and you can review every suggestion first.'],
   ['FBA','FBA inventory and inbound shipments','Track FBA stock levels today. Restock recommendations based on sales velocity and inbound shipment creation are coming soon.'],
   ['AWD','Amazon Warehousing and Distribution','View AWD inventory and follow AWD inbound shipments and replenishment to FBA, next to your FBA stock.'],
-  ['Orders','Orders, sales and stockout alerts','Daily sales and order status in one dashboard, with low-stock and out-of-stock flags. Email alerts are coming soon.'],
+  ['Orders','Orders, sales and stockout alerts','Orders across your Amazon sites, daily and monthly sales, Amazon fees, downloadable order reports, and low-stock and out-of-stock flags.'],
   ['Profit','Profit per ASIN','Settlement and fee data turned into net profit per ASIN after Amazon fees, plus payout reconciliation.'],
-  ['Brand Analytics','Brand Analytics search insights','For brand owners enrolled in Amazon Brand Registry: see which search terms drive impressions, clicks and purchases for your own ASINs using Amazon Brand Analytics reports (Search Query Performance, Search Terms, Market Basket Analysis and Repeat Purchase), then use them to improve listing keywords and focus advertising spend. Reports are shown only to the brand owner who authorized the app. They are never shared, combined across sellers or used to benefit other sellers.'],
-  ['Health','Account health monitoring','Account health and performance metrics with alerts for policy or performance issues before they affect sales.'],
+  ['Brand Analytics','Brand Analytics search insights','For brand owners enrolled in Amazon Brand Registry: see which search terms drive impressions, clicks and purchases for your own ASINs using Amazon Brand Analytics reports (Sales and Traffic, Search Query Performance, Search Terms, Market Basket Analysis and Repeat Purchase), then use them to improve listing keywords and focus advertising spend. Reports are shown only to the brand owner who authorized the app. They are never shared, combined across sellers or used to benefit other sellers.'],
+  ['Health','Account health and compliance fixes','Early access: listing issues Amazon reports per marketplace, removal-risk warnings, and guided EU product safety (GPSR) fixes that are previewed by Amazon before they are sent. Coming soon: alerts before an issue affects sales.'],
   ['Reviews','Automated review requests','Sends Amazon\'s own "Request a Review" message for eligible orders inside the allowed time window, using only Amazon\'s Solicitations templates.'],
   ['Messages','Buyer messaging','Sends permitted order-related messages, such as delivery confirmations or product usage instructions, through Amazon\'s messaging service and within Amazon\'s communication guidelines.'],
   ['Compliance','Sustainability certifications','View and submit product sustainability certifications for eligible products.']
@@ -1151,15 +1156,15 @@ function SellerApp({go,quote}){
   const steps=[
     ['Request access','Send a quote request. We confirm your marketplaces, number of SKUs and the modules you need.'],
     ['Authorize the app','You sign in to Seller Central and authorize '+APP_NAME+' through Amazon\'s official authorization page. We never ask for your Seller Central password.'],
-    ['Choose your rules','Pick the modules you want, set price limits, restock thresholds and alerts.'],
-    ['Work from one dashboard','Listings, pricing, inventory, profit and account health in one place. You can revoke access at any time from Seller Central.']
+    ['Choose your modules','Pick the marketplaces and modules you want to use.'],
+    ['Work from one dashboard','Orders, sales, listings, inventory and account health in one place. You can revoke access at any time from Seller Central.']
   ];
   return <>
   <section className="hero"><div className="wrap">
     <div>
       <span className="badge">Amazon Selling Partner API application</span>
       <h1>{APP_NAME}: run your Amazon account from one dashboard.</h1>
-      <p className="lead">A web application for Amazon sellers that connects to Seller Central through Amazon's Selling Partner API (SP-API), with your authorization and under your control. Today it shows your orders, sales and FBA stock with low-stock flags in one dashboard. More modules (listings, pricing, profit per ASIN, account health and more) are rolling out in stages.</p>
+      <p className="lead">A web application for Amazon sellers that connects to Seller Central through Amazon's Selling Partner API (SP-API), with your authorization and under your control. Today it shows your orders, sales, listings and FBA stock with low-stock flags in one dashboard, with price and stock updates and account health tools in early access. More modules (pricing insights, profit per ASIN, Brand Analytics and more) are rolling out in stages.</p>
       <div className="cta">
         <button className="gold" onClick={quote}>Request a quote</button>
         <a className="ghost" href="https://app.admovera.com/login" target="_blank" rel="noopener">Sign in to the app</a> <a className="ghost" href="https://app.admovera.com/demo" target="_blank" rel="noopener">View live demo</a> <a className="ghost" href="#app-pricing" onClick={e=>{e.preventDefault();document.getElementById('app-pricing').scrollIntoView({behavior:'smooth'});}}>See pricing</a>
@@ -1167,7 +1172,7 @@ function SellerApp({go,quote}){
     </div>
     <div className="card proof">
       <span className="proof-badge"><img src={LOGO} alt=""/>{APP_NAME}</span>
-      <div className="proof-row"><b>{APP_FEATURES.filter(f=>APP_LIVE.includes(f[0])).length} live</b><span>of {APP_FEATURES.length} planned modules. The rest are coming soon, across listings, pricing, inventory, finance, brand analytics and account health</span></div>
+      <div className="proof-row"><b>{APP_FEATURES.filter(f=>APP_LIVE.includes(f[0])).length} live</b><span>of {APP_FEATURES.length} modules, some features in early access. Pricing insights, profit, Brand Analytics and more are coming soon</span></div>
       <div className="proof-row"><b>OAuth</b><span>secure authorization through Amazon. Revoke it any time</span></div>
       <div className="proof-row"><b>{APP_LAUNCH}</b><span>planned listing on the Amazon Selling Partner Appstore. Early access by request</span></div>
     </div>
@@ -1178,23 +1183,28 @@ function SellerApp({go,quote}){
     <div className="grid">{APP_FEATURES.map((f,i)=><div key={i} className="card svc"><div><span className="tag">{f[0]}</span> {(()=>{const on=APP_LIVE.includes(f[0]);return <span style={{marginLeft:8,fontSize:11,fontWeight:600,padding:'2px 8px',borderRadius:99,background:on?'#d1fae5':'rgba(128,128,128,.18)',color:on?'#065f46':'var(--muted)'}}>{on?'Available now':'Coming soon'}</span>;})()}<h3>{f[1]}</h3><p>{f[2]}</p></div></div>)}</div>
   </div></section>
 
+  <section className="pg" id="app-analytics"><div className="wrap">
+    <h2>Analytics and Brand Analytics</h2><p className="sub">What the app calculates today, and what Brand Analytics access adds. Brand Analytics features are coming soon.</p>
+    <div className="grid">
+      <div className="card svc"><div><span className="tag">Available now</span><h3>Sales analytics</h3><p>Sales, units and Amazon fees for today, yesterday, month to date and last month, compared with the matching earlier period, plus a month-end forecast. Today and yesterday are read from Amazon's Orders API; longer periods come from order reports and are updated when you refresh. The forecast and fee figures are estimates.</p></div></div>
+      <div className="card svc"><div><span className="tag">Coming soon</span><h3>Traffic and conversion</h3><p>From the Sales and Traffic report: sessions, page views, Featured Offer percentage and conversion rate (units ordered divided by sessions), by ASIN and by day, to show which products lose sales and why.</p></div></div>
+      <div className="card svc"><div><span className="tag">Coming soon</span><h3>Search performance</h3><p>For brand owners: Search Query Performance and Search Terms show impressions, clicks, add-to-carts and purchases per search term for your own ASINs, to improve titles and keywords.</p></div></div>
+      <div className="card svc"><div><span className="tag">Coming soon</span><h3>Baskets and repeat buying</h3><p>Market Basket Analysis shows products bought together, for bundle ideas. Repeat Purchase shows how often orders come from returning customers, as totals only, with no customer identities.</p></div></div>
+    </div>
+    <p style={{fontSize:13,color:'var(--muted)',marginTop:14}}>Each seller sees only their own reports. We never combine data across sellers, share it, or publish insights about Amazon's business. See a preview with fictional data in the <a className="lnk" href="https://app.admovera.com/demo" target="_blank" rel="noopener">live demo</a>.</p>
+  </div></section>
+
   <section className="pg"><div className="wrap">
     <h2>How it works</h2><p className="sub">From request to your first dashboard.</p>
     <div className="grid">{steps.map((s,i)=><div key={i} className="card svc"><div><span className="tag">Step {i+1}</span><h3>{s[0]}</h3><p>{s[1]}</p></div></div>)}</div>
   </div></section>
 
   <section className="pg" id="app-pricing"><div className="wrap">
-    <h2>Pricing</h2><p className="sub">Quote-based pricing, so you only pay for the modules and marketplaces you use.</p>
-    <div className="card box">
+    <h2>Pricing</h2><p className="sub">Two monthly plans. Ask for a quote if you need something else.</p>
+    <div className="grid">{APP_PLANS.map((p,i)=><div key={i} className="card svc"><div><span className="tag">{p[0]}</span><h3>{p[2]}</h3><p>{p[1]}</p></div></div>)}</div>
+    <div className="card box" style={{marginTop:18}}>
       <h3>Request a quote</h3>
-      <p>Your price depends on:</p>
-      <ul>
-        <li>The number of Amazon marketplaces connected</li>
-        <li>The number of active SKUs</li>
-        <li>The modules you choose (listings, pricing, inventory, profit, brand analytics, account health, review requests, messaging)</li>
-        <li>Whether you add Admovera managed services on top of the app</li>
-      </ul>
-      <p>Send your details and we reply by email with a written quote. There is no charge to request a quote, and no payment is taken on this website.</p>
+      <p>Admovera managed services on top of the app, or needs that the plans do not cover, are quoted in writing. There is no charge to request a quote, and no payment is taken on this website.</p>
       <div className="cta"><button className="gold" onClick={quote}>Request a quote</button></div>
     </div>
   </div></section>
@@ -1392,7 +1402,7 @@ function App(){
       <div className="card box">
         <span className="tag">New: Amazon SP-API app</span>
         <h2 style={{marginTop:8}}>{APP_NAME}</h2>
-        <p>Our web application for Amazon sellers: bulk listing management, pricing insights with price limits you control, FBA and AWD inventory planning, profit per ASIN, Brand Analytics search insights and account health alerts, connected securely through Amazon's Selling Partner API.</p>
+        <p>Our web application for Amazon sellers: orders, sales, listings and FBA stock in one dashboard today, with price and stock updates and account health tools in early access. Pricing insights, profit per ASIN and Brand Analytics are coming soon. It connects securely through Amazon's Selling Partner API.</p>
         <div className="cta"><button className="gold" onClick={()=>go('app')}>Explore the app</button><button className="ghost" onClick={quote}>Request a quote</button></div>
       </div>
     </div></section>
@@ -1448,8 +1458,24 @@ function App(){
 
   {tab==='privacy-policy' && <section className="pg"><div className="wrap"><div className="card box">
     <h2>Privacy policy</h2>
-    <p>At Admovera, one of our main priorities is the privacy of our visitors.</p>
-    <a className="lnk" href="https://mentor.admovera.com/p/privacy-policy_01860821453.html" target="_blank" rel="noreferrer">Read the full policy »</a>
+    <p><em>Last updated: December 2026.</em> This policy covers admovera.com and the {APP_NAME} application at app.admovera.com, both run by Admovera. Contact: <a className="lnk" href="mailto:support@admovera.com">support@admovera.com</a>.</p>
+    <h3 style={{marginTop:22}}>Website visitors</h3>
+    <ul>
+      <li><b>What we collect.</b> What you send in our contact and quote forms (such as your name, email and message), and usage statistics through Google Analytics, which uses cookies.</li>
+      <li><b>Why.</b> To answer you, prepare quotes and improve the website.</li>
+      <li><b>Your choices.</b> You can block or delete cookies in your browser.</li>
+    </ul>
+    <h3 style={{marginTop:22}}>{APP_NAME} accounts</h3>
+    <ul>
+      <li><b>What we collect.</b> Your name, email address, a hashed password, two-factor settings and sign-in session data.</li>
+      <li><b>Why.</b> To sign you in, protect your account and send service emails such as invitations and password resets.</li>
+      <li><b>Cookies.</b> The app uses cookies to keep you signed in and remember display settings.</li>
+    </ul>
+    <h3 style={{marginTop:22}}>Service providers</h3>
+    <p>We use providers that process data only to run our service: cloud hosting (Vercel), database hosting (Neon, in the European Union), email delivery (Resend), website form delivery (FormSubmit) and website statistics (Google Analytics). Amazon seller data is not sent to the form or statistics providers. We do not sell personal data.</p>
+    <h3 style={{marginTop:22}}>Your rights</h3>
+    <p>You can ask to access, correct, export or delete your personal data, or object to its processing, including under the GDPR, by emailing us. You can also complain to your local data protection authority. Contact-form messages are kept only as long as needed to respond and provide our services. We follow Amazon's Data Protection Policy for all Amazon data.</p>
+    {/* The blog keeps its own policy; it does not apply to this site or the app. */}
     <h3 id="amazon-data" style={{marginTop:28}}>Amazon seller data ({APP_NAME})</h3>
     <p>This section explains how we handle data that Amazon sellers make available to us when they authorize {APP_NAME} through Amazon's Selling Partner API.</p>
     <ul>
