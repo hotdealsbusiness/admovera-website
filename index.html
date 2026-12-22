@@ -1158,7 +1158,8 @@ const APP_ROADMAP = [
 /* Access requested from Amazon and not granted yet. Move an entry to APP_ROADMAP once it is granted. */
 const APP_PENDING = [
   ['Brand Analytics','Traffic, conversion and search insights','Sales and Traffic data for your own ASINs and, for brand owners enrolled in Amazon Brand Registry, Search Query Performance, Search Terms, Market Basket Analysis and Repeat Purchase reports, to improve listing keywords and focus advertising spend.'],
-  ['Notifications','Notifications in Seller Central','Actionable notices inside Seller Central about listing issues and account health found by the app.']
+  ['Notifications','Notifications in Seller Central','Actionable notices inside Seller Central about listing issues and account health found by the app.'],
+  ['Shop Direct','Shop Direct listings from your own website','For merchants enrolled in Amazon Shop Direct (US store): send the product catalogue of your own website to Amazon as a product data feed, and update or remove those listings, so Amazon shoppers can discover your products.']
 ];
 function SellerApp({go,quote}){
   const steps=[
@@ -1230,6 +1231,7 @@ function SellerApp({go,quote}){
         <li>We access only the data of sellers who authorize {APP_NAME}, and only for the features they use.</li>
         <li>We do not request or store buyer personal information (names, addresses or phone numbers).</li>
         <li>Data is encrypted in transit and at rest, and access is limited to staff who need it.</li>
+        <li>App accounts require two-factor authentication and a password of at least 12 characters including a symbol, changed at least once a year.</li>
         <li>We never sell or share Amazon data with third parties.</li>
         <li>You can revoke access at any time in Seller Central. We then delete your data as described in our privacy policy.</li>
       </ul>
