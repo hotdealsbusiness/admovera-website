@@ -1133,9 +1133,10 @@ function TestiHome({go}){
    Edit the app name, features, pricing note and launch date here. */
 const APP_NAME = 'Admovera Seller Hub';
 const APP_LAUNCH = 'Q1 2027'; const APP_LIVE = ['Listings','FBA','Orders','Health'];
-/* Sample quotes shown under Pricing. The block stays hidden while this list is empty. */
-const APP_PRICING_EXAMPLES = [
-  // TODO(human): add 2-3 sample scenarios as ['Seller profile', 'What is included', 'Price per month'],
+/* Plans shown under Pricing: [name, what is included, price]. */
+const APP_PLANS = [
+  ['Basic', 'Orders, sales and Amazon fees, your listings with stock, price and units sold, and FBA stock with low-stock flags.', '$15 / month'],
+  ['Pro', 'Everything in Basic, plus price and stock updates, one by one or from a file, and account health and GPSR compliance tools (early access).', '$20 / month'],
 ];
 const APP_QUOTE = 'Admovera Seller Hub (app): request a quote';
 const APP_FEATURES = [
@@ -1199,24 +1200,13 @@ function SellerApp({go,quote}){
   </div></section>
 
   <section className="pg" id="app-pricing"><div className="wrap">
-    <h2>Pricing</h2><p className="sub">Quote-based pricing, so you only pay for the modules and marketplaces you use.</p>
-    <div className="card box">
+    <h2>Pricing</h2><p className="sub">Two monthly plans. Ask for a quote if you need something else.</p>
+    <div className="grid">{APP_PLANS.map((p,i)=><div key={i} className="card svc"><div><span className="tag">{p[0]}</span><h3>{p[2]}</h3><p>{p[1]}</p></div></div>)}</div>
+    <div className="card box" style={{marginTop:18}}>
       <h3>Request a quote</h3>
-      <p>Your price depends on:</p>
-      <ul>
-        <li>The number of Amazon marketplaces connected</li>
-        <li>The number of active SKUs</li>
-        <li>The modules you choose (listings, pricing, inventory, profit, brand analytics, account health, review requests, messaging)</li>
-        <li>Whether you add Admovera managed services on top of the app</li>
-      </ul>
-      <p>Send your details and we reply by email with a written quote. There is no charge to request a quote, and no payment is taken on this website.</p>
+      <p>Admovera managed services on top of the app, or needs that the plans do not cover, are quoted in writing. There is no charge to request a quote, and no payment is taken on this website.</p>
       <div className="cta"><button className="gold" onClick={quote}>Request a quote</button></div>
     </div>
-    {APP_PRICING_EXAMPLES.length > 0 && <React.Fragment>
-      <h3 style={{marginTop:22}}>Sample scenarios</h3>
-      <div className="grid">{APP_PRICING_EXAMPLES.map((p,i)=><div key={i} className="card svc"><div><span className="tag">{p[2]}</span><h3>{p[0]}</h3><p>{p[1]}</p></div></div>)}</div>
-      <p style={{fontSize:13,color:'var(--muted)'}}>Examples only. Your written quote is the price that applies.</p>
-    </React.Fragment>}
   </div></section>
 
   <section className="pg"><div className="wrap">
